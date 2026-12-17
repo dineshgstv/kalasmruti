@@ -1,0 +1,24 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  padding: 0 16px;
+}
+
+.card {
+  max-width: var(--container-max);
+  margin: 36px auto 0;
+  padding: 40px 24px;
+  background-color: var(--color-bg-surface);
+  border-top-left-radius: var(--radius-md);
+  border-top-right-radius: var(--radius-md);
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: 56px;
+  }
+}

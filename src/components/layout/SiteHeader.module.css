@@ -1,0 +1,163 @@
+.header {
+  position: relative;
+  z-index: 50;
+  background-color: var(--color-bg-surface);
+}
+
+.desktopBar {
+  display: none;
+}
+
+.inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.logoCard {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg-surface);
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-logo);
+  margin-bottom: -124px;
+  position: relative;
+  z-index: 60;
+  flex-shrink: 0;
+}
+
+.logoImg {
+  width: 144px;
+  height: auto;
+  display: block;
+}
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 18px;
+}
+
+.navLink {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-text-strong);
+  padding: 8px 6px;
+  transition: color 0.15s ease;
+}
+
+.navLink:hover,
+.navLinkActive {
+  color: var(--color-brand-red);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+}
+
+.ctaLink {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-decoration: none;
+  background-color: var(--color-brand-primary);
+  color: var(--color-text-inverse);
+  padding: 8px 22px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease;
+}
+
+.ctaLink:hover {
+  background-color: var(--color-brand-crimson-hover);
+}
+
+.mobileBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-brand-mobile);
+  padding: 10px 16px;
+}
+
+.mobileLogoLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 4px;
+}
+
+.mobileLogoImg {
+  width: 46px;
+  height: auto;
+  display: block;
+}
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-text-inverse);
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--color-text-inverse);
+  cursor: pointer;
+}
+
+.mobileDrawer {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-surface);
+  border-top: 1px solid var(--color-border-subtle);
+  padding: 8px 16px 16px;
+}
+
+.mobileLink {
+  padding: 10px 4px;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-text-strong);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.mobileLinkActive {
+  color: var(--color-brand-mobile);
+  text-decoration: underline;
+}
+
+.mobileCtaLink {
+  margin-top: 10px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-brand-primary);
+  color: var(--color-text-inverse);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+}
+
+@media (min-width: 960px) {
+  .desktopBar {
+    display: block;
+  }
+
+  .mobileBar,
+  .mobileDrawer {
+    display: none;
+  }
+}

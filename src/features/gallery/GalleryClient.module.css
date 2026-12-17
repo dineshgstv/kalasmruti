@@ -1,0 +1,124 @@
+.albumGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.albumCard {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background-color: var(--color-bg-warm);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease;
+}
+
+.albumCard:hover {
+  transform: translateY(-3px);
+}
+
+.coverWrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-bg-canvas);
+}
+
+.coverImg {
+  object-fit: cover;
+}
+
+.albumMeta {
+  padding: 16px;
+  text-align: center;
+}
+
+.albumTitle {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-text-strong);
+}
+
+.albumCount {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-brand-crimson);
+  font-weight: 600;
+}
+
+.albumHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.backLink {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-brand-primary);
+  color: var(--color-brand-primary);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  background-color: var(--color-brand-primary);
+  color: var(--color-text-inverse);
+}
+
+.albumHeading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--color-brand-primary);
+}
+
+.photoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.photoCard {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-bg-warm);
+  cursor: zoom-in;
+}
+
+.photoImg {
+  object-fit: cover;
+}
+
+.empty {
+  text-align: center;
+  padding: 32px 0;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .albumGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .photoGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .albumGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

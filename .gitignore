@@ -1,0 +1,28 @@
+# deps
+node_modules/
+.pnp
+.pnp.*
+
+# next
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# tests
+coverage/
+playwright-report/
+test-results/
+blob-report/
+.cache/
+
+# env (never commit secrets)
+.env
+.env.*
+!.env.example
+!.env.staging.example
+
+# misc
+.DS_Store
+*.log

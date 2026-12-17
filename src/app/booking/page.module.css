@@ -1,0 +1,27 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  padding: 0 16px 56px;
+}
+
+.container {
+  max-width: 880px;
+  margin: 36px auto 0;
+}
+
+.heading {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-brand-primary);
+}
+
+.lead {
+  margin: 0 0 24px;
+  color: var(--color-text-body);
+}

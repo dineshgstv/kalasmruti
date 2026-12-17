@@ -1,0 +1,39 @@
+:root {
+  /* Palette derived directly from kalasmruti.com */
+  --color-bg-canvas: #fff5f0;
+  --color-bg-surface: #fff;
+  --color-bg-warm: #faf3e7;
+  --color-bg-taupe: #73615e;
+  --color-bg-banner-fallback: #756461;
+  --color-bg-dark: #141414;
+  --color-brand-primary: #b10304;
+  --color-brand-crimson: #aa0909;
+  --color-brand-crimson-hover: #8f0707;
+  --color-brand-red: #d33;
+  --color-brand-mobile: #c40505;
+  --color-brand-gold: #e39204;
+  --color-brand-amber: #d88901;
+  --color-brand-green: #206f41;
+  --color-brand-green-hover: #0d4d28;
+  --color-text-strong: #000;
+  --color-text-body: #484848;
+  --color-text-muted: #656565;
+  --color-text-inverse: #fff;
+  --color-border-subtle: #e5dcd5;
+  --color-border-input: #ccc;
+
+  /* Typography */
+  --font-body: var(--font-poppins), 'Poppins', sans-serif;
+  --font-display: var(--font-dosis), 'Dosis', sans-serif;
+
+  /* Layout */
+  --container-max: 1320px;
+  --radius-sm: 5px;
+  --radius-md: 10px;
+  --radius-lg: 15px;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --shadow-card: 0 2px 12px rgb(0 0 0 / 8%);
+  --shadow-logo: 0 4px 16px rgb(0 0 0 / 12%);
+}

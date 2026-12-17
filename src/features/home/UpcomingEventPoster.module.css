@@ -1,0 +1,37 @@
+.wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.posterBtn {
+  position: relative;
+  display: inline-block;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  cursor: zoom-in;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.posterImg {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 760px;
+  height: auto;
+  object-fit: contain;
+}
+
+.hoverBadge {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background-color: rgb(0 0 0 / 70%);
+  color: var(--color-text-inverse);
+  font-size: 12px;
+  font-weight: 600;
+}

@@ -1,0 +1,42 @@
+.wrap {
+  width: 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.card {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-bg-warm);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+}
+
+.thumb {
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.card:hover .thumb {
+  transform: scale(1.04);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}

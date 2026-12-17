@@ -1,0 +1,138 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  padding: 0 16px;
+}
+
+.card {
+  max-width: var(--container-max);
+  margin: 36px auto 0;
+  padding: 40px 24px;
+  background-color: var(--color-bg-surface);
+  border-top-left-radius: var(--radius-md);
+  border-top-right-radius: var(--radius-md);
+}
+
+.introHeader {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: var(--color-text-body);
+}
+
+.subHeading {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-brand-primary);
+}
+
+.divider {
+  display: block;
+  margin: 0 auto;
+  width: 130px;
+  height: 7px;
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 48px;
+}
+
+.roundedImg {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  display: block;
+}
+
+.aboutBody p {
+  margin: 0 0 16px;
+  color: var(--color-text-body);
+  line-height: 1.7;
+}
+
+.visionSection {
+  margin-bottom: 12px;
+}
+
+.foundersRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.founderCard {
+  background-color: var(--color-bg-warm);
+  border-radius: var(--radius-md);
+  padding: 32px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.portraitFrame {
+  margin-bottom: 18px;
+}
+
+.portraitImg {
+  width: 260px;
+  height: 312px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  display: block;
+  box-shadow: var(--shadow-card);
+}
+
+.founderName {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-brand-gold);
+}
+
+.founderRole {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-brand-crimson);
+}
+
+.quote {
+  margin: 0;
+  max-width: 440px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--color-text-body);
+  font-style: italic;
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: 56px;
+  }
+
+  .aboutGrid {
+    grid-template-columns: 1fr 1.25fr;
+  }
+
+  .foundersRow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

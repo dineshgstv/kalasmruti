@@ -1,0 +1,319 @@
+.box {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.swatchAvailable {
+  background-color: var(--color-bg-warm);
+  border: 1px solid var(--color-border-input);
+}
+
+.swatchPartial {
+  background-color: var(--color-brand-red);
+}
+
+.swatchUnavailable {
+  background-color: var(--color-brand-crimson);
+}
+
+.swatchSelected {
+  background-color: var(--color-brand-green);
+}
+
+.stepPane {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.calendarCard {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  background-color: var(--color-bg-surface);
+}
+
+.calendarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.monthLabel {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-brand-primary);
+}
+
+.navBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-input);
+  background-color: var(--color-bg-warm);
+  color: var(--color-text-strong);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.navBtn:hover {
+  border-color: var(--color-brand-primary);
+}
+
+.weekdayGrid,
+.daysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.weekdayGrid {
+  margin-bottom: 6px;
+}
+
+.weekday {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  padding: 4px 0;
+}
+
+.emptyCell {
+  min-height: 38px;
+}
+
+.dayBtn {
+  min-height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-subtle);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dayAvailable {
+  background-color: var(--color-bg-warm);
+  color: var(--color-text-strong);
+}
+
+.dayAvailable:hover {
+  border-color: var(--color-brand-primary);
+}
+
+.dayPartial {
+  background-color: var(--color-brand-red);
+  border-color: var(--color-brand-red);
+  color: var(--color-text-inverse);
+}
+
+.dayPartial:hover {
+  background-color: var(--color-brand-crimson-hover);
+  border-color: var(--color-brand-crimson-hover);
+}
+
+.dayUnavailable {
+  background-color: var(--color-brand-crimson);
+  border-color: var(--color-brand-crimson);
+  color: var(--color-text-inverse);
+  opacity: 0.85;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.dayPast {
+  background-color: var(--color-bg-taupe);
+  border-color: var(--color-bg-taupe);
+  color: var(--color-text-inverse);
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.daySelected {
+  background-color: var(--color-brand-green);
+  border-color: var(--color-brand-green);
+  color: var(--color-text-inverse);
+}
+
+.calendarMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--color-text-body);
+}
+
+.syncHint {
+  color: var(--color-text-muted);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-strong);
+}
+
+.req {
+  color: var(--color-brand-red);
+}
+
+.input,
+.textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-text-strong);
+}
+
+.slotGroup {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.slotGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.slotBtn {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-input);
+  background-color: var(--color-bg-warm);
+  color: var(--color-text-strong);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.slotBtnActive {
+  background-color: var(--color-brand-primary);
+  border-color: var(--color-brand-primary);
+  color: var(--color-text-inverse);
+}
+
+.slotBtnBooked {
+  background-color: var(--color-bg-taupe);
+  border-color: var(--color-bg-taupe);
+  color: var(--color-text-inverse);
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.summary {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-warm);
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.primaryBtn {
+  align-self: flex-start;
+  padding: 10px 26px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-brand-primary);
+  color: var(--color-text-inverse);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.primaryBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.secondaryBtn {
+  padding: 10px 22px;
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-strong);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.successMsg {
+  margin: 16px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-brand-green);
+}
+
+.errorMsg {
+  margin: 16px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-brand-red);
+}
+
+@media (min-width: 768px) {
+  .row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .slotGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
