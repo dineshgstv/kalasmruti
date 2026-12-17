@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { siteConfig } from '@/config/site';
 import type { DramaReelItem } from '@/lib/wp/types';
@@ -15,11 +15,54 @@ export interface DramaReelsPlayerProps {
 
 export function DramaReelsPlayer({ reels }: DramaReelsPlayerProps) {
   const [activeIdx, setActiveIdx] = useState(0);
-  const [muted, setMuted] = useState(true);
+  const [muted, setMuted] = useState(false);
   const [likedIds, setLikedIds] = useState<Record<number, boolean>>({});
   const [shareNote, setShareNote] = useState('');
 
-  if (reels.length === 0) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const mutedRef = useRef(muted);
+  const touchStartYRef = useRef<number | null>(null);
+
+  const current = reels[activeIdx] ?? reels[0];
+  const activeVideoUrl = current?.videoUrl ?? '';
+
+  useEffect(() => {
+    mutedRef.current = muted;
+    if (videoRef.current) {
+      videoRef.current.muted = muted;
+    }
+  }, [muted]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !activeVideoUrl) return;
+
+    let cancelled = false;
+    video.muted = mutedRef.current;
+
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        if (cancelled) return;
+        if (!video.muted) {
+          video.muted = true;
+          mutedRef.current = true;
+          setMuted(true);
+          const fallbackPromise = video.play();
+          if (fallbackPromise && typeof fallbackPromise.catch === 'function') {
+            fallbackPromise.catch(() => {});
+          }
+        }
+      });
+    }
+
+    return () => {
+      cancelled = true;
+      video.pause();
+    };
+  }, [activeVideoUrl]);
+
+  if (reels.length === 0 || !current) {
     return (
       <div className={styles.empty}>
         <p>No drama shorts available right now.</p>
@@ -29,9 +72,6 @@ export function DramaReelsPlayer({ reels }: DramaReelsPlayerProps) {
       </div>
     );
   }
-
-  const current = reels[activeIdx] ?? reels[0];
-  if (!current) return null;
 
   const isLiked = Boolean(likedIds[current.id]);
   const displayLikes = current.likes + (isLiked ? 1 : 0);
@@ -55,6 +95,17 @@ export function DramaReelsPlayer({ reels }: DramaReelsPlayerProps) {
     }
   }
 
+  function handleToggleMute() {
+    setMuted((prev) => {
+      const next = !prev;
+      mutedRef.current = next;
+      if (videoRef.current) {
+        videoRef.current.muted = next;
+      }
+      return next;
+    });
+  }
+
   return (
     <div className={styles.stage}>
       <div className={styles.topControls}>
@@ -66,7 +117,24 @@ export function DramaReelsPlayer({ reels }: DramaReelsPlayerProps) {
         </span>
       </div>
 
-      <div className={styles.playerFrame}>
+      <div
+        className={styles.playerFrame}
+        onTouchStart={(e) => {
+          touchStartYRef.current = e.touches[0]?.clientY ?? null;
+        }}
+        onTouchEnd={(e) => {
+          const startY = touchStartYRef.current;
+          touchStartYRef.current = null;
+          const endY = e.changedTouches[0]?.clientY;
+          if (startY === null || endY === undefined) return;
+          const deltaY = startY - endY;
+          if (deltaY > 48) {
+            setActiveIdx((prev) => (prev + 1) % reels.length);
+          } else if (deltaY < -48) {
+            setActiveIdx((prev) => (prev - 1 + reels.length) % reels.length);
+          }
+        }}
+      >
         <Image
           src={siteConfig.signupLogoUrl}
           alt=""
@@ -77,6 +145,7 @@ export function DramaReelsPlayer({ reels }: DramaReelsPlayerProps) {
         />
 
         <video
+          ref={videoRef}
           key={current.videoUrl}
           src={current.videoUrl}
           controls
@@ -85,6 +154,13 @@ export function DramaReelsPlayer({ reels }: DramaReelsPlayerProps) {
           playsInline
           preload="metadata"
           className={styles.video}
+          onVolumeChange={(e) => {
+            const videoMuted = e.currentTarget.muted || e.currentTarget.volume === 0;
+            if (videoMuted !== mutedRef.current) {
+              mutedRef.current = videoMuted;
+              setMuted(videoMuted);
+            }
+          }}
           onEnded={() => setActiveIdx((prev) => (prev + 1) % reels.length)}
         />
 
@@ -106,7 +182,7 @@ export function DramaReelsPlayer({ reels }: DramaReelsPlayerProps) {
             type="button"
             className={styles.actionBtn}
             aria-label={muted ? 'Unmute video' : 'Mute video'}
-            onClick={() => setMuted((m) => !m)}
+            onClick={handleToggleMute}
           >
             {muted ? '🔇' : '🔊'}
           </button>
