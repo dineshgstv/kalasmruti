@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { verifyRevalidation } from '@/lib/revalidate/verify';
-import { breadcrumbJsonLd, serializeJsonLd } from '@/lib/seo/jsonld';
+import { breadcrumbJsonLd, organizationJsonLd, serializeJsonLd } from '@/lib/seo/jsonld';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 
 describe('SEO helpers', () => {
@@ -97,5 +97,23 @@ describe('Staging robots.txt and sitemap.xml', () => {
     expect(entries[0]?.url).toBe('https://kalasmruti.gstv.in/');
     expect(entries.some((e) => e.url === 'https://kalasmruti.gstv.in/booking')).toBe(true);
     expect(entries.some((e) => e.url === 'https://kalasmruti.gstv.in/contact-us')).toBe(true);
+  });
+
+  it('includes sameAs social profiles in organization JSON-LD and configures GTM/GA4/GSC defaults', async () => {
+    const org = organizationJsonLd('https://kalasmruti.com', 'Kalasmruti by SSCC', '/logo.png', [
+      'https://www.instagram.com/kala.smruti/',
+      'https://www.youtube.com/@Kala.smruti',
+    ]);
+    expect(org.sameAs).toEqual([
+      'https://www.instagram.com/kala.smruti/',
+      'https://www.youtube.com/@Kala.smruti',
+    ]);
+
+    const { siteConfig } = await import('@/config/site');
+    expect(siteConfig.analytics.gtmId).toBe('GTM-KBNFGX8T');
+    expect(siteConfig.analytics.gaMeasurementId).toBe('G-V5E1JG8HN7');
+    expect(siteConfig.analytics.googleSiteVerification).toBe(
+      '6TtNWdxnkOI3NkzGVA8vsvhiQjbwumaxrghfo-5jfco',
+    );
   });
 });

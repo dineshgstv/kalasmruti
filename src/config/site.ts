@@ -56,4 +56,11 @@ export const siteConfig = {
     { label: 'Terms & Conditions', href: '/terms-conditions' },
     { label: 'Privacy Policy', href: '/privacy-policy' },
   ] as const,
+  analytics: {
+    gtmId: process.env.NEXT_PUBLIC_GTM_ID ?? 'GTM-KBNFGX8T',
+    gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? 'G-V5E1JG8HN7',
+    googleSiteVerification:
+      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ??
+      '6TtNWdxnkOI3NkzGVA8vsvhiQjbwumaxrghfo-5jfco',
+  },
 } as const;

@@ -17,13 +17,19 @@ export function graph(...nodes: JsonLd[]): JsonLd {
   return { '@context': 'https://schema.org', '@graph': nodes };
 }
 
-export function organizationJsonLd(siteUrl: string, name: string, logoUrl: string): JsonLd {
+export function organizationJsonLd(
+  siteUrl: string,
+  name: string,
+  logoUrl: string,
+  sameAs: readonly string[] = [],
+): JsonLd {
   return {
     '@type': 'PerformingArtsTheater',
     '@id': absolute(siteUrl, '/#organization'),
     name,
     url: absolute(siteUrl, '/'),
     logo: { '@type': 'ImageObject', url: logoUrl },
+    ...(sameAs.length > 0 ? { sameAs: [...sameAs] } : {}),
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'GSTV Campus, Beside Iscon Temple, S.G. Highway',
