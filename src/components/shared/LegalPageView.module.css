@@ -20,6 +20,12 @@
   margin-top: 24px;
 }
 
+.prose h1 {
+  margin-top: 0;
+  font-size: 36px;
+  color: var(--color-brand-primary);
+}
+
 .prose p,
 .prose li {
   color: var(--color-text-body);
@@ -29,5 +35,11 @@
 @media (min-width: 768px) {
   .card {
     padding: 56px;
+  }
+}
+
+@media (min-width: 960px) {
+  .card {
+    padding-top: 108px;
   }
 }

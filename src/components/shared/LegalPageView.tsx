@@ -13,11 +13,13 @@ export function LegalPageView({ title, htmlContent, fallbackSummary }: LegalPage
 
   return (
     <article className={styles.card}>
-      <h1 className={styles.heading}>{title}</h1>
       {cleanHtml ? (
         <div className={styles.prose} dangerouslySetInnerHTML={{ __html: cleanHtml }} />
       ) : (
-        <p>{fallbackSummary}</p>
+        <>
+          <h1 className={styles.heading}>{title}</h1>
+          <p>{fallbackSummary}</p>
+        </>
       )}
     </article>
   );
