@@ -1,0 +1,47 @@
+.floatingBtn {
+  position: fixed;
+  right: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 45;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-brand-primary);
+  color: var(--color-text-inverse);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-logo);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.floatingBtn:hover {
+  background-color: var(--color-brand-crimson-hover);
+  transform: translateY(-2px);
+}
+
+.floatingBtn:focus-visible {
+  outline: 2px solid var(--color-brand-amber);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .floatingBtn {
+    right: 24px;
+    bottom: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floatingBtn {
+    transition: none;
+  }
+
+  .floatingBtn:hover {
+    transform: none;
+  }
+}

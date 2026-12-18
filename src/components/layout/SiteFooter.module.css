@@ -74,20 +74,6 @@
   color: var(--color-brand-red);
 }
 
-.backToTop {
-  font-size: 13px;
-  color: var(--color-text-muted);
-  text-decoration: none;
-  border: 1px solid var(--color-border-subtle);
-  padding: 4px 10px;
-  border-radius: var(--radius-sm);
-}
-
-.backToTop:hover {
-  border-color: var(--color-brand-red);
-  color: var(--color-brand-red);
-}
-
 @media (min-width: 768px) {
   .inner {
     grid-template-columns: 1fr auto 1fr;

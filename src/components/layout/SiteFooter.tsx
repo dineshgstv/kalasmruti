@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { siteConfig } from '@/config/site';
 
+import { BackToTopButton } from './BackToTopButton';
 import styles from './SiteFooter.module.css';
 
 export function SiteFooter() {
@@ -84,11 +85,9 @@ export function SiteFooter() {
               </svg>
             </a>
           </div>
-          <a href="#top" className={styles.backToTop}>
-            Back To Top
-          </a>
         </div>
       </div>
+      <BackToTopButton />
     </footer>
   );
 }
